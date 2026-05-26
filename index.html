@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini AI Studio</title>
+    <meta name="description" content="A premium Google Gemini AI Studio interface to interact with Google's most capable AI models.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@300;400;500;600;700&family=Google+Sans+Mono&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="gemini-logo">
+                <svg class="gemini-icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 28C14 26.0633 13.6267 24.2433 12.88 22.54C12.1567 20.8367 11.165 19.355 9.905 18.095C8.645 16.835 7.16333 15.8433 5.46 15.12C3.75667 14.3733 1.93667 14 0 14C1.93667 14 3.75667 13.6383 5.46 12.915C7.16333 12.1683 8.645 11.165 9.905 9.905C11.165 8.645 12.1567 7.16333 12.88 5.46C13.6267 3.75667 14 1.93667 14 0C14 1.93667 14.3617 3.75667 15.085 5.46C15.8317 7.16333 16.835 8.645 18.095 9.905C19.355 11.165 20.8367 12.1683 22.54 12.915C24.2433 13.6383 26.0633 14 28 14C26.0633 14 24.2433 14.3733 22.54 15.12C20.8367 15.8433 19.355 16.835 18.095 18.095C16.835 19.355 15.8317 20.8367 15.085 22.54C14.3617 24.2433 14 26.0633 14 28Z" fill="url(#gemini_gradient)"/>
+                    <defs>
+                        <linearGradient id="gemini_gradient" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#4285F4"/>
+                            <stop offset="0.5" stop-color="#9C6FDE"/>
+                            <stop offset="1" stop-color="#EA4335"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="logo-text">AI Studio</span>
+            </div>
+            <button class="sidebar-collapse" id="sidebarCollapse" title="Collapse sidebar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button class="nav-btn active" id="navStream">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>Stream Realtime</span>
+            </button>
+            <button class="nav-btn" id="navChat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,8 12,12 14,14"/></svg>
+                <span>Chat History</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-section">
+            <div class="section-label">History</div>
+            <div class="history-list" id="historyList">
+                <div class="history-empty">No conversations yet</div>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <button class="footer-btn" id="themeToggle">
+                <svg class="moon-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="sun-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                <span class="theme-text">Light mode</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ===== MAIN AREA ===== -->
+    <main class="main-area" id="mainArea">
+
+        <!-- TOP BAR -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <button class="icon-btn menu-open" id="menuOpen" title="Open menu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <!-- Model Selector -->
+                <div class="model-selector" id="modelSelectorBtn">
+                    <div class="model-info">
+                        <span class="model-name" id="currentModelName">Gemini 2.5 Flash</span>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+                    </div>
+                </div>
+                <!-- Model Dropdown -->
+                <div class="model-dropdown" id="modelDropdown">
+                    <div class="dropdown-header">Model</div>
+                    <div class="model-list">
+                        <button class="model-option active" data-model="gemini-2.5-flash" data-name="Gemini 2.5 Flash">
+                            <div class="model-option-info">
+                                <span class="model-option-name">Gemini 2.5 Flash</span>
+                                <span class="model-option-desc">Fast, efficient & capable</span>
+                            </div>
+                            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>
+                        </button>
+                        <button class="model-option" data-model="gemini-2.5-pro" data-name="Gemini 2.5 Pro">
+                            <div class="model-option-info">
+                                <span class="model-option-name">Gemini 2.5 Pro</span>
+                                <span class="model-option-desc">Best for complex reasoning</span>
+                            </div>
+                            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>
+                        </button>
+                        <button class="model-option" data-model="gemini-2.0-flash" data-name="Gemini 2.0 Flash">
+                            <div class="model-option-info">
+                                <span class="model-option-name">Gemini 2.0 Flash</span>
+                                <span class="model-option-desc">Latest multimodal model</span>
+                            </div>
+                            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>
+                        </button>
+                        <button class="model-option" data-model="gemini-1.5-pro" data-name="Gemini 1.5 Pro">
+                            <div class="model-option-info">
+                                <span class="model-option-name">Gemini 1.5 Pro</span>
+                                <span class="model-option-desc">Large context window (2M)</span>
+                            </div>
+                            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="top-bar-right">
+                <button class="pill-btn" id="newChatBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    New Chat
+                </button>
+                <button class="icon-btn" id="settingsBtn" title="API Settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 0 0 4.93 19.07"/><path d="M4.93 4.93A10 10 0 0 1 19.07 19.07"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- CHAT CONTENT AREA -->
+        <div class="chat-container" id="chatContainer">
+
+            <!-- WELCOME SCREEN -->
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-content">
+                    <div class="welcome-icon">
+                        <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="56" height="56">
+                            <path d="M28 56C28 52.1267 27.2533 48.4867 25.76 45.08C24.3133 41.6733 22.33 38.71 19.81 36.19C17.29 33.67 14.3267 31.6867 10.92 30.24C7.51333 28.7467 3.87333 28 0 28C3.87333 28 7.51333 27.2767 10.92 25.83C14.3267 24.3367 17.29 22.33 19.81 19.81C22.33 17.29 24.3133 14.3267 25.76 10.92C27.2533 7.51333 28 3.87333 28 0C28 3.87333 28.7233 7.51333 30.17 10.92C31.6633 14.3267 33.67 17.29 36.19 19.81C38.71 22.33 41.6733 24.3367 45.08 25.83C48.4867 27.2767 52.1267 28 56 28C52.1267 28 48.4867 28.7467 45.08 30.24C41.6733 31.6867 38.71 33.67 36.19 36.19C33.67 38.71 31.6633 41.6733 30.17 45.08C28.7233 48.4867 28 52.1267 28 56Z" fill="url(#welcome_gradient)"/>
+                            <defs>
+                                <linearGradient id="welcome_gradient" x1="0" y1="0" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#4285F4"/>
+                                    <stop offset="0.5" stop-color="#9C6FDE"/>
+                                    <stop offset="1" stop-color="#EA4335"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h1 class="welcome-title">Hello, there!</h1>
+                    <p class="welcome-subtitle">Ask me anything. I'm powered by Google Gemini.</p>
+
+                    <!-- Suggestion chips -->
+                    <div class="suggestion-chips">
+                        <button class="chip" data-text="Explain quantum computing in simple terms">Explain quantum computing</button>
+                        <button class="chip" data-text="Write a Python function to sort a list of dictionaries by a key">Write Python code</button>
+                        <button class="chip" data-text="What are the key differences between machine learning and deep learning?">ML vs Deep Learning</button>
+                        <button class="chip" data-text="Draft a professional email declining a job offer politely">Draft an email</button>
+                        <button class="chip" data-text="Summarize the key concepts of Clean Architecture in software development">Clean Architecture</button>
+                        <button class="chip" data-text="Give me 5 creative project ideas using the Gemini API">Gemini API projects</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MESSAGES AREA -->
+            <div class="messages-area" id="messagesArea" style="display:none;">
+                <!-- Messages rendered here by JS -->
+            </div>
+
+        </div>
+
+        <!-- BOTTOM INPUT AREA -->
+        <div class="input-area">
+            <!-- System Instruction (collapsed by default) -->
+            <div class="system-instruction-bar" id="systemInstructionBar">
+                <button class="system-toggle" id="systemToggle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 0-14.14 0"/><path d="M4.93 19.07a10 10 0 0 0 14.14 0"/></svg>
+                    <span>System instructions</span>
+                    <svg class="si-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+                </button>
+                <div class="system-instruction-input" id="systemInstructionInput">
+                    <textarea id="systemPrompt" placeholder="Enter system instructions to customize how Gemini behaves..." rows="3"></textarea>
+                </div>
+            </div>
+
+            <!-- Main Input Box -->
+            <div class="input-box" id="inputBox">
+                <div class="input-tools-top">
+                    <button class="tool-btn" title="Upload image">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+                    </button>
+                    <button class="tool-btn" title="Microphone">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                    </button>
+                </div>
+
+                <textarea
+                    id="userInput"
+                    class="user-textarea"
+                    placeholder="Type a message..."
+                    rows="1"
+                    autocomplete="off"
+                ></textarea>
+
+                <div class="input-tools-bottom">
+                    <div class="bottom-left">
+                        <div class="token-count" id="tokenCount">0 / 1,048,576 tokens</div>
+                    </div>
+                    <div class="bottom-right">
+                        <button class="send-btn" id="sendBtn" disabled>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-footer">
+                Gemini can make mistakes. Review important information.
+            </div>
+        </div>
+    </main>
+
+    <!-- RIGHT PANEL: Config -->
+    <aside class="config-panel" id="configPanel">
+        <div class="config-header">
+            <h3>Run settings</h3>
+            <button class="icon-btn" id="configClose">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+
+        <div class="config-body">
+            <!-- API Key -->
+            <div class="config-section">
+                <label class="config-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                    API Key
+                </label>
+                <div class="api-key-input-wrap">
+                    <input type="password" id="apiKeyInput" placeholder="Enter Google Gemini API key" autocomplete="off">
+                    <button class="show-key-btn" id="showKeyBtn" title="Show/Hide key">
+                        <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <svg class="eye-closed" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                    </button>
+                </div>
+                <button class="save-key-btn" id="saveKeyBtn">Save Key</button>
+                <div class="api-status" id="apiStatus">No key saved</div>
+                <a href="https://aistudio.google.com/apikey" target="_blank" class="get-key-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></a>
+                    Get a free API key from Google AI Studio
+                </a>
+            </div>
+
+            <div class="config-divider"></div>
+
+            <!-- Temperature -->
+            <div class="config-section">
+                <label class="config-label">Temperature</label>
+                <div class="slider-row">
+                    <input type="range" id="tempSlider" min="0" max="2" step="0.05" value="1">
+                    <span class="slider-val" id="tempVal">1.0</span>
+                </div>
+                <p class="config-hint">Controls randomness. Lower = more focused, higher = more creative.</p>
+            </div>
+
+            <!-- Top-P -->
+            <div class="config-section">
+                <label class="config-label">Top-P</label>
+                <div class="slider-row">
+                    <input type="range" id="topPSlider" min="0" max="1" step="0.01" value="0.95">
+                    <span class="slider-val" id="topPVal">0.95</span>
+                </div>
+            </div>
+
+            <!-- Max output tokens -->
+            <div class="config-section">
+                <label class="config-label">Output tokens (max)</label>
+                <div class="slider-row">
+                    <input type="range" id="maxTokensSlider" min="256" max="8192" step="64" value="2048">
+                    <span class="slider-val" id="maxTokensVal">2048</span>
+                </div>
+            </div>
+
+            <!-- Safety Settings -->
+            <div class="config-section">
+                <label class="config-label">Safety Settings</label>
+                <div class="safety-row">
+                    <span>Hate speech</span>
+                    <select id="safetyHate" class="safety-select">
+                        <option value="BLOCK_NONE">Block none</option>
+                        <option value="BLOCK_LOW_AND_ABOVE" selected>Block low & above</option>
+                        <option value="BLOCK_MED_AND_ABOVE">Block med & above</option>
+                        <option value="BLOCK_HIGH_AND_ABOVE">Block high</option>
+                    </select>
+                </div>
+                <div class="safety-row">
+                    <span>Harassment</span>
+                    <select id="safetyHarassment" class="safety-select">
+                        <option value="BLOCK_NONE">Block none</option>
+                        <option value="BLOCK_LOW_AND_ABOVE" selected>Block low & above</option>
+                        <option value="BLOCK_MED_AND_ABOVE">Block med & above</option>
+                        <option value="BLOCK_HIGH_AND_ABOVE">Block high</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="config-divider"></div>
+
+            <!-- Response Format -->
+            <div class="config-section">
+                <label class="config-label">Response format</label>
+                <div class="format-options">
+                    <button class="format-btn active" data-format="text">Text</button>
+                    <button class="format-btn" data-format="json">JSON</button>
+                </div>
+            </div>
+
+            <!-- Streaming toggle -->
+            <div class="config-section">
+                <label class="config-label toggle-label">
+                    Streaming
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="streamToggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </label>
+                <p class="config-hint">Stream the response in real time as it's generated.</p>
+            </div>
+
+        </div>
+
+        <div class="config-footer">
+            <button class="reset-btn" id="resetConfig">Reset to defaults</button>
+        </div>
+    </aside>
+
+    <!-- SETTINGS OVERLAY -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- STOP GENERATING BTN (shown during streaming) -->
+    <div class="stop-container" id="stopContainer" style="display:none">
+        <button class="stop-btn" id="stopBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+            Stop generating
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
